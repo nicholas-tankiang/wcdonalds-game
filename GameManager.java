@@ -8,7 +8,9 @@ public class GameManager{
     private static final int MAX_FAILURES = 3;
 
     // generic ui ref
+    // NOTE! THE UI CLASS SHOULD USE "IMPLEMENTS GAMEVIEW"!
     private GameView view;
+
     private DialogueHandler dialogue;
     private Random random;
 
