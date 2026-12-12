@@ -14,7 +14,9 @@ public class GameManager{
     private DialogueHandler dialogue;
     private Random random;
 
-    //current customer/visit/instance(?)
+    //=======-=============
+    // Current customer/visit/instance(?)
+    //=======-=============
     private Customer currentCustomer;
     // javax.swing.Timer. Ticks once a second
     private Timer orderTimer;
@@ -30,11 +32,9 @@ public class GameManager{
     //not sure if can call view yet
     public GameManager(GameView view, DialogueHandler dialogue) {}
 
-    //------------
-    //------------
-    //methods that UI can call
-    //------------
-    //------------
+    //=======-=============
+    // Methods that UI can call
+    //=======-=============
 
     // records time start, spawns first customer
     public void startGame(){
@@ -53,11 +53,9 @@ public class GameManager{
 
     }
 
-    //------------
-    //------------
-    //Customer flow methods
-    //------------
-    //------------
+    //=======-=============
+    // Customer flow methods
+    //=======-=============
 
     // Creates a customer and shows their picture and the line from
     // dialogue.startCustomer(customer)
@@ -83,7 +81,9 @@ public class GameManager{
     // runs each second: counts down and at 0 resolves the order as failed
     private void onTimerTick();
 
-    // checks
+    //=======-=============
+    // Checks
+    //=======-=============
     // compares submission with the customers order using ItemOrder
     private boolean isOrderCorrect(List<ItemOrder> submittedOrder);
 
@@ -97,11 +97,9 @@ public class GameManager{
     // horror events happen... or something idk
     private void maybeTriggerStrangeEvent();
 
-    //------------
-    //------------
-    // game over methods
-    //------------
-    //------------
+    //=======-=============
+    // Game over methods
+    //=======-=============
 
     //true when failure count reaches MAX_FAILURES
     private boolean isGameOver();
