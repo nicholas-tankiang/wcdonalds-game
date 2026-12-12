@@ -48,7 +48,7 @@ public class ItemOrder{
     }
 
     // need countOf for sameOrder quantity check
-    private int countOf(List<ItemOrder> order, FoodItem item){
+    private static int countOf(List<ItemOrder> order, FoodItem item){
         int total = 0;
         // using enhanced loop because easier with enum check
         // for each element in order, make an ItemOrder reference called "line"
@@ -61,7 +61,7 @@ public class ItemOrder{
     }
 
     // returns true if orders contain same item in same quantities
-    public boolean sameOrder(List<ItemOrder> orderA, List<ItemOrder> orderB){
+    public static boolean sameOrder(List<ItemOrder> orderA, List<ItemOrder> orderB){
         // using enhanced loop because easier with enum check
         // for each enum element (.values) in FoodItem, make an FoodItem reference called "item"
         for (FoodItem item : FoodItem.values()){
