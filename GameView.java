@@ -7,29 +7,19 @@ public interface GameView{
     }
 
     // show customer-picture at this path
-    void showCustomer(String imagePath){
-
-    }
+    void showCustomer(String imagePath);
 
     //replace the text box contents
-    void showDialogue(String text){
-
-    }
+    void showDialogue(String text);
 
     // enable/disable submit button
-    void setSubmitEnabled(boolean enabled){
-
-    }
+    void setSubmitEnabled(boolean enabled);
 
     // empty player order list
-    void clearOrder(){
-
-    }
+    void clearOrder();
 
     // not sure if needed, show remaining time
-    void showTimeLeft(int seconds){
-
-    }
+    void showTimeLeft(int seconds);
 
     // change this later, change "something" to match failure count
     // void showWarningLevels(int failures);
@@ -38,8 +28,6 @@ public interface GameView{
     // void playStrangeEvent(StrangeEvent event);
 
     // show game over screen (input survivalSeconds in case need display it)
-    void showGameOver(int survivalSeconds){
-
-    }
+    void showGameOver(int survivalSeconds);
 
 }
