@@ -6,6 +6,8 @@
 // player order: the UI builds a separate List<ItemOrder> from button taps
 // GameManager calls ItemOrder.sameOrder(requested, submitted) on the two lists
 
+import java.util.List;
+
 public class ItemOrder{
     private FoodItem item;
     private int quantity;
@@ -43,6 +45,31 @@ public class ItemOrder{
         if (quantity > 0){
             order.add(new ItemOrder(item, quantity));
         }
+    }
+
+    // need countOf for sameOrder quantity check
+    private int countOf(List<ItemOrder> order, FoodItem item){
+        int total = 0;
+        // using enhanced loop because easier with enum check
+        // for each element in order, make an ItemOrder reference called "line"
+        for (ItemOrder line : order){
+            if (line.getItem() == item){
+                total += line.getQuantity();
+            }
+        }
+        return total;
+    }
+
+    // returns true if orders contain same item in same quantities
+    public boolean sameOrder(List<ItemOrder> orderA, List<ItemOrder> orderB){
+        // using enhanced loop because easier with enum check
+        // for each enum element (.values) in FoodItem, make an FoodItem reference called "item"
+        for (FoodItem item : FoodItem.values()){
+            if (countOf(orderA, item) != countOf(orderB, item)){
+                return false;
+            }
+        }
+        return true;
     }
 
     // turn the order into a string (in case dialogue handler doesnt do it i guess)
