@@ -38,7 +38,7 @@ public class GameManager{
     private boolean gameOver; // game end tracker
 
     // true after submit, until Enter press brings next customer
-    private boolean showingOutcome;
+    private boolean waitingForNextCustomer;
 
     //not sure if can call view yet
     public GameManager(GameView view) {
@@ -58,7 +58,7 @@ public class GameManager{
         successCount = 0;
         gameOver = false;
         startTimeMilis = System.currentTimeMillis();
-        showingOutcome = false;
+        waitingForNextCustomer = false;
         currentCustomer = null;
         nextCustomer();
     }
@@ -67,7 +67,7 @@ public class GameManager{
     // Stage.INTRO -> showOrder(), ORDER -> ignore, OUTRO -> next customer or game over
     // UI should call this when enter is pressed
     public void onAdvancePressed(){
-        if (gameOver || !showingOutcome) {
+        if (gameOver || !waitingForNextCustomer) {
             // enter is ignored while customer is waiting for order
             return;
         }
@@ -82,7 +82,23 @@ public class GameManager{
     // Submit button
     // should only be accepted during the ORDER stage
     public void onSubmit(List<ItemOrder> submittedOrder){
+        // block double submits, and submits before game starts
+        if (gameOver || waitingForNextCustomer || currentCustomer == null){
+            return; 
+        }
+        // block empty order submit
+        if (submittedOrder.isEmpty()){
+            return;
+        }
+        boolean success = ItemOrder.sameOrder(currentCustomer.getOrder(), submittedOrder);
+        if (!success){
+            failureCount++;
+        }
+        successCount++;
 
+        waitingForNextCustomer = true;
+        view.setSubmitEnabled(false);
+        view.showDialogue(dialogue.getOutroLine(success));
     }
 
     //=======-=============
