@@ -90,6 +90,8 @@ public class GameManager{
         if (submittedOrder.isEmpty()){
             return;
         }
+
+        // "Is the order correct?" check
         boolean success = ItemOrder.sameOrder(currentCustomer.getOrder(), submittedOrder);
         if (!success){
             failureCount++;
@@ -163,7 +165,6 @@ public class GameManager{
         view.showGameOver(seconds);
     }
 
-
     //=======-=============
     // Timer stuff (check later)
     //=======-=============
@@ -175,30 +176,25 @@ public class GameManager{
     // private void onTimerTick();
 
     //=======-=============
-    // Checks
+    // Checks (OPTIONAL)
     //=======-=============
-    // compares submission with the customers order using ItemOrder
-    private boolean isOrderCorrect(List<ItemOrder> submittedOrder);
 
     // shared path for submit and timeout: stops the timer, disables Submit,
     // updates counters, shows dialogue.getOutroLine(success) and triggers any effects.
-    private void resolveOrder(boolean success);
+    // private void resolveOrder(boolean success);
 
-
-    private int getOrderSize();
     // (tentative) Decides from time survived and failures whether 
     // horror events happen... or something idk
-    private void maybeTriggerStrangeEvent();
+    // private void maybeTriggerStrangeEvent();
 
     //=======-=============
-    // Game over methods
+    // Game over methods (OPTIONAL)
     //=======-=============
 
     //true when failure count reaches MAX_FAILURES
-    private boolean isGameOver();
+    // private boolean isGameOver();
     // seconds counter since game start (not sure how to use for yet)
     // tentative name
-    private int getSurvivalSeconds();
+    // private int getSurvivalSeconds();
     // stop timer, set game over, gives View the survival time
-    private void endGame();
 }
