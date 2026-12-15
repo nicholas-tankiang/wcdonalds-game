@@ -67,8 +67,8 @@ public class GameManager{
     // Stage.INTRO -> showOrder(), ORDER -> ignore, OUTRO -> next customer or game over
     // UI should call this when enter is pressed
     public void onAdvancePressed(){
+        // enter is ignored while customer is waiting for order
         if (gameOver || !waitingForNextCustomer) {
-            // enter is ignored while customer is waiting for order
             return;
         }
         // fail condition
@@ -97,7 +97,9 @@ public class GameManager{
         successCount++;
 
         waitingForNextCustomer = true;
+        // tell ui to grey out the Submit button, until nextCustomer() call
         view.setSubmitEnabled(false);
+        // get random success line, then give String to UI
         view.showDialogue(dialogue.getOutroLine(success));
     }
 
@@ -108,26 +110,69 @@ public class GameManager{
     // Creates a customer and shows their picture and the line from
     // dialogue.startCustomer(customer)
     //disables submit
-    private void nextCustomer(){};
-
-    // pick type and random order, then returns the new customer
-    private Customer createCustomer(){};
-
-    // pick (uniformly) at random from CustomerType.values()
-    private CustomerType pickCustomerType(){};
+    private void nextCustomer(){
+        // type; Select random type from range of enum CustomerType's length
+        CustomerType type = CustomerType.values()[random.nextInt(CustomerType.values().length)];
+        List<ItemOrder> order = generateOrder();
+        currentCustomer = new Customer(type, order, imagePath(type));
+        
+        // UI calls
+        view.clearOrder();
+        view.showCustomer(currentCustomer.getImagePath());
+        view.showDialogue(dialogue.startCustomer(currentCustomer));
+        view.setSubmitEnabled(true);
+    };
 
     // build a random order sized by getOrderSize() with no repeated item lines
-    private List<ItemOrder> generateOrder();
+    // order size grows as customers are served
+    private List<ItemOrder> generateOrder() {
+        int lines = 1 + successCount / (ORDER_LINES_GROWTH);
+        if (lines > MAX_LINES){
+            lines = MAX_LINES;
+        }
+        if (lines > FoodItem.values().length) {
+            lines = FoodItem.values().length;
+        }
 
-    // show dialogue.getOrderLine() and enables submit and starts the timer
-    private void showOrder();
+        // shuffle all items, take first few to prevent repeats
+        List<FoodItem> items = new ArrayList<>();
+        for (FoodItem item : FoodItem.values()) {
+            items.add(item);
+        }
+        Collections.shuffle(items, random);
 
-    // timer stuff
+        List<ItemOrder> order = new ArrayList<>();
+        for (int i = 0; i < lines; i++){
+            int quantity = 1 + random.nextInt(MAX_QUANTITY);
+            order.add(new ItemOrder(items.get(i), quantity));
+        }
+
+        return order;
+    }
+
+    // PLACEHOLDER! CHANGE TO ACTUAL FILE NAMES LATER! 
+    // not sure how to handle customer type selects yet
+    private String imagePathFor(CustomerType type) {
+        return "images/" + type.name().toLowerCase() + ".png";
+    }
+
+    private void endGame() {
+        gameOver = true;
+        view.setSubmitEnabled(false);
+        int seconds = (int)((System.currentTimeMillis() - startTimeMilis) / 1000);
+        view.showGameOver(seconds);
+    }
+
+
+    //=======-=============
+    // Timer stuff (check later)
+    //=======-=============
+
     // set secondsLeft to limit, updates view and restarts timer
-    private void startOrderTimer();
+    // private void startOrderTimer();
 
     // runs each second: counts down and at 0 resolves the order as failed
-    private void onTimerTick();
+    // private void onTimerTick();
 
     //=======-=============
     // Checks
