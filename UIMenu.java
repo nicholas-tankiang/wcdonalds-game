@@ -1,107 +1,130 @@
 
 
 
+
+
+
+
 import java.awt.*;
-import java.util.Scanner;
+import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.*;
-import javax.swing.border.Border;
-import javax.swing.border.TitledBorder;
 
+public class UIMenu extends JFrame implements ActionListener {
 
-public class UIMenu extends JFrame {
-//all buttons
-    private JButton brownies;
-    //private JButton drinks;
-    private JButton toppings;
-    private JButton fries;
+    // category selection buttons
+    private JButton mainBtn;
+    private JButton sidesBtn;
+    private JButton drinksBtn;
+    private JButton clear;
+
+    // menu items
+    private JButton chubBurger;
+    private JButton diebeticWcDouble;
+    private JButton healthyCheeseBurger;
     private JButton marinera;
     private JButton bluecheese;
-    private JButton clear;
-    private JButton main;
-    private JButton sides;
-    private JButton drinks;
+    private JButton fries;
+    private JButton toppings;
+    private JButton brownies;
+    private JButton soda;
+    private JButton water;
+    private JButton juice;
 
 
-    public UIMenu(){
-        //main screen
-        //this.setLayout(new GridLayout(3,3,10,30));
 
+    // for the purpose of action performed
+    private JPanel centerPanel;
 
-        //left panel
+    public UIMenu() {
+        // left panel
         JPanel leftPanel = new JPanel();
-        leftPanel.setBackground(new Color(0,100,150));
-        leftPanel.setPreferredSize(new Dimension(100,400));
+        leftPanel.setBackground(new Color(0, 100, 150));
+        leftPanel.setPreferredSize(new Dimension(100, 400));
 
-
-        //right panel
+        // right panel
         JPanel rightPanel = new JPanel();
-        rightPanel.setPreferredSize( new Dimension(100,400));
-        rightPanel.setBackground(new Color(0,100,150));
+        rightPanel.setPreferredSize(new Dimension(100, 400));
+        rightPanel.setBackground(new Color(0, 100, 150));
 
-        //center panel
-        JPanel centerPanel = new JPanel();
-        centerPanel.setLayout(new GridLayout(3,3,10,30));
+        // center panel
+        centerPanel = new JPanel();
+        centerPanel.setLayout(new GridLayout(3, 3, 10, 30));
         centerPanel.setBackground(Color.ORANGE);
 
-        //bottom panel
+        // bottom panel
         JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        bottomPanel.setPreferredSize(new Dimension(600,100));
+        bottomPanel.setPreferredSize(new Dimension(600, 100));
         bottomPanel.setBackground(Color.WHITE);
-        bottomPanel.add(new JLabel("Costumer:"));
+        bottomPanel.add(new JLabel("Customer:"));
 
-
-
-//addition of the panels
+        // put the panels together
         JPanel mainPanel = new JPanel(new BorderLayout());
-        mainPanel.add(leftPanel, BorderLayout.WEST );
+        mainPanel.add(leftPanel, BorderLayout.WEST);
         mainPanel.add(rightPanel, BorderLayout.EAST);
         mainPanel.add(centerPanel, BorderLayout.CENTER);
         mainPanel.add(bottomPanel, BorderLayout.SOUTH);
 
-
-//items and all buttons
-        brownies = new JButton("Brownies");
-        drinks = new JButton("Drinks");
-        toppings = new JButton("toppings");
-        fries = new JButton("Fries");
+        // every button
+        mainBtn = new JButton("Main");
+        sidesBtn = new JButton("Sides");
+        drinksBtn = new JButton("Drinks");
+        clear = new JButton("CLEAR");
+chubBurger = new JButton("Chub Burger");
+diebeticWcDouble = new JButton("Diebetic WC Double");
+healthyCheeseBurger = new JButton("'Healthy Cheese Burger'");
         marinera = new JButton("Marinera");
         bluecheese = new JButton("Bluecheese");
-        clear = new JButton("CLEAR");
-        main = new JButton("Main");
-        sides = new JButton ("Sides");
-        drinks = new JButton ("Drinks");
+        fries = new JButton("Fries");
+        toppings = new JButton("Toppings");
+        brownies = new JButton("Brownies");
+        soda = new JButton("Soda");
+        water = new JButton("Water");
+        juice = new JButton("Juice");
 
-
-
-
-//buttons on main panel
-        centerPanel.add(brownies);
-        centerPanel.add(drinks);
-        centerPanel.add(toppings);
-        centerPanel.add(fries);
-        centerPanel.add(marinera);
-        centerPanel.add(bluecheese);
+        leftPanel.add(mainBtn);
+        leftPanel.add(sidesBtn);
+        leftPanel.add(drinksBtn);
         rightPanel.add(clear);
-        leftPanel.add(main);
-        leftPanel.add(sides);
-        leftPanel.add(drinks);
+
+        // listen to the buttons that change the center panel
+        mainBtn.addActionListener(this);
+        sidesBtn.addActionListener(this);
+        drinksBtn.addActionListener(this);
+        clear.addActionListener(this);
         this.add(mainPanel);
 
-
+        // start by showing the Main items
+        showItems(chubBurger, diebeticWcDouble,healthyCheeseBurger);
     }
-    //main method
-    public static void main(String [] args){
+
+    // clears the center panel, adds the given buttons, and redraws
+    private void showItems(JButton... items) {
+        centerPanel.removeAll();
+        for (JButton item : items) {
+            centerPanel.add(item);
+        }
+        centerPanel.revalidate();
+        centerPanel.repaint();
+    }
+
+
+    public void actionPerformed(ActionEvent e) {
+        if (e.getSource() == mainBtn) {
+            showItems(chubBurger,diebeticWcDouble,healthyCheeseBurger);
+        } else if (e.getSource() == sidesBtn) {
+            showItems(fries, toppings, brownies,marinera,bluecheese);
+        } else if (e.getSource() == drinksBtn) {
+            showItems(soda, water, juice);
+        }
+    }
+
+    public static void main(String[] args) {
         UIMenu frame = new UIMenu();
         frame.setTitle("WC Donalds ^__^");
-        frame.setSize(600,400);
+        frame.setSize(600, 400);
         frame.setLocationRelativeTo(null);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setVisible(true);
-
     }
-
-
-
-
 }
