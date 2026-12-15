@@ -11,11 +11,6 @@ public class Customer{
     // --[outro order failure dialogue]
     // -Selects the (type?) of customer picture
 
-    // enum since there are only set categories
-    public enum CustomerType {
-        NORMAL, ANGRY, INSANE, DREAMSGUY 
-    }
-
     private CustomerType type;
     private List<ItemOrder> order;
     private String imagePath;
