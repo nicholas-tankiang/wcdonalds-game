@@ -1,16 +1,24 @@
 import java.util.List;
 import java.util.Random;
 import javax.swing.Timer;
+import java.util.ArrayList;
+import java.util.Collections;
 
 public class GameManager{
-    private static final int ORDER_TIME_SECONDS = 30; //will probably change this to be dynamic(?)
-    // change for how many strikes before game end
+    // change this for how many strikes before game end
     private static final int MAX_FAILURES = 3;
+    // change this for max selectable quantity 
+    private static final int MAX_QUANTITY = 3;
+    // default number of different items per order
+    private static final int MAX_LINES = 4;
+    // how much larger an order gets every order (?)
+    private static final int ORDER_LINES_GROWTH = 3;
+
+    private static final int ORDER_TIME_SECONDS = 30; //will probably change this to be dynamic(?)
 
     // generic ui ref
     // NOTE! THE UI CLASS SHOULD USE "IMPLEMENTS GAMEVIEW"!
     private GameView view;
-
     private DialogueHandler dialogue;
     private Random random;
 
@@ -29,22 +37,46 @@ public class GameManager{
     private long startTimeMilis; // tracks survival time (maybe? might not use)
     private boolean gameOver; // game end tracker
 
+    // true after submit, until Enter press brings next customer
+    private boolean showingOutcome;
+
     //not sure if can call view yet
-    public GameManager(GameView view, DialogueHandler dialogue) {}
+    public GameManager(GameView view) {
+        this.view = view;
+        this.dialogue = new DialogueHandler();
+        this.random = new Random();
+    }
 
     //=======-=============
     // Methods that UI can call
     //=======-=============
 
     // records time start, spawns first customer
+    // UI should call this to start game ! ! !
     public void startGame(){
-
+        failureCount = 0;
+        successCount = 0;
+        gameOver = false;
+        startTimeMilis = System.currentTimeMillis();
+        showingOutcome = false;
+        currentCustomer = null;
+        nextCustomer();
     }
 
     // Enter key press, switches on dialogue.getStage():
     // Stage.INTRO -> showOrder(), ORDER -> ignore, OUTRO -> next customer or game over
-    public void onAdvancePress(){
-
+    // UI should call this when enter is pressed
+    public void onAdvancePressed(){
+        if (gameOver || !showingOutcome) {
+            // enter is ignored while customer is waiting for order
+            return;
+        }
+        // fail condition
+        if (failureCount >= MAX_FAILURES){
+            endGame();
+        } else {
+            nextCustomer();
+        }
     }
 
     // Submit button
@@ -60,7 +92,7 @@ public class GameManager{
     // Creates a customer and shows their picture and the line from
     // dialogue.startCustomer(customer)
     //disables submit
-    private void bringInNextCustomer(){};
+    private void nextCustomer(){};
 
     // pick type and random order, then returns the new customer
     private Customer createCustomer(){};
