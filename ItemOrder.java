@@ -15,7 +15,7 @@ public class ItemOrder{
     // must check for strange/negative quantities(?)! 
     // not sure if exception needed since its not a user entry
     public ItemOrder(FoodItem item, int quantity){
-        if (item == null | quantity < 1){
+        if (item == null || quantity < 1){
             throw new IllegalArgumentException("Bad item order");
         }
         this.item = item;
@@ -74,7 +74,7 @@ public class ItemOrder{
 
     // turn the order into a string (in case dialogue handler doesnt do it i guess)
     public String toString(){
-        return "";
+        return item + " " + quantity;
     }
 
 }
