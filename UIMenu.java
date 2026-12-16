@@ -1,10 +1,3 @@
-
-
-
-
-
-
-
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -30,8 +23,6 @@ public class UIMenu extends JFrame implements ActionListener {
     private JButton soda;
     private JButton water;
     private JButton juice;
-
-
 
     // for the purpose of action performed
     private JPanel centerPanel;
@@ -70,9 +61,9 @@ public class UIMenu extends JFrame implements ActionListener {
         sidesBtn = new JButton("Sides");
         drinksBtn = new JButton("Drinks");
         clear = new JButton("CLEAR");
-chubBurger = new JButton("Chub Burger");
-diebeticWcDouble = new JButton("Diebetic WC Double");
-healthyCheeseBurger = new JButton("'Healthy Cheese Burger'");
+        chubBurger = new JButton("Chub Burger");
+        diebeticWcDouble = new JButton("Diebetic WC Double");
+        healthyCheeseBurger = new JButton("'Healthy Cheese Burger'");
         marinera = new JButton("Marinera");
         bluecheese = new JButton("Bluecheese");
         fries = new JButton("Fries");
@@ -107,7 +98,6 @@ healthyCheeseBurger = new JButton("'Healthy Cheese Burger'");
         centerPanel.revalidate();
         centerPanel.repaint();
     }
-
 
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() == mainBtn) {
