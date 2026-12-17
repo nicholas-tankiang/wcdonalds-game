@@ -180,6 +180,16 @@ public class UIMenu extends JFrame implements ActionListener, GameView {
         private String getItemName(FoodItem item){
             switch (item){
                 case SODA: return "Soda";
+                case WATER: return "Water";
+                case JUICE: return "Juice";
+                case CHEESEBURGER: return "'Healthy Cheese Burger'";
+                case URANIUM: return "Uranium";
+                case CHUBBURGER: return "Chub Burger";
+                case CHEEZYFRIES: return "Cheezy Fries";
+                case BROWNIES: return "Brownies";
+                case TURKEYSUB: return "Turkey Sub";
+                // just in case
+                default: return item.name();
             }
         }
         
