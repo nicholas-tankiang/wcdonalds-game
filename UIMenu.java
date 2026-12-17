@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.border.Border;
 
+// implements gameview so gamemanager tells class what to show
 public class UIMenu extends JFrame implements ActionListener, GameView {
 
     // temp limit for largest selectable quantity player can input for one item
@@ -295,11 +296,19 @@ public class UIMenu extends JFrame implements ActionListener, GameView {
     }
 
     public static void main(String[] args) {
-        UIMenu frame = new UIMenu();
-        frame.setTitle("WC Donalds ^__^");
-        frame.setSize(600, 400);
-        frame.setLocationRelativeTo(null);
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setVisible(true);
+        // initially was going to run with gigantic outer while loop, but doesnt work for some reason
+        // following Swing recommended guide for GUI components for eventdispatchthread instead to deal with gui issues
+        // from CompOrg class: runs swing windows on Swing's own thread
+        SwingUtilities.invokeLater(new Runnable() {
+            public void run() {
+                UIMenu frame = new UIMenu();
+                frame.setTitle("WC Donalds ^__^");
+                frame.setSize(900, 600);
+                frame.setLocationRelativeTo(null);
+                frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+                frame.setVisible(true);
+                frame.game.startGame(); // first customer
+            }
+        });
     }
 }
