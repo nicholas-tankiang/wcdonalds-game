@@ -53,20 +53,41 @@ public class UIMenu extends JFrame implements ActionListener, GameView {
     // private JButton juice;
 
     public UIMenu() {
-        // left panel
-        JPanel leftPanel = new JPanel();
-        leftPanel.setBackground(new Color(0, 100, 150));
-        leftPanel.setPreferredSize(new Dimension(100, 400));
+        game = new GameManager(this);
+        // CHANGE THIS COLOR IF NEEDED LATER! (might also call it leftpanel color if needed?)
+        Color blue = new Color(0, 100, 150);
 
-        // right panel
-        JPanel rightPanel = new JPanel();
-        rightPanel.setPreferredSize(new Dimension(100, 400));
-        rightPanel.setBackground(new Color(0, 100, 150));
+        // left panel (CATEGORY BUTTONS)
+        JPanel leftPanel = new JPanel(new GridLayout(3, 1, 0, 10));
+        leftPanel.setBackground(blue);
+        leftPanel.setPreferredSize(new Dimension(110, 0));
 
-        // center panel
-        centerPanel = new JPanel();
-        centerPanel.setLayout(new GridLayout(3, 3, 10, 30));
+        // setup
+        mainBtn = new JButton("Main");
+        sidesBtn = new JButton("Sides");
+        drinksBtn = new JButton("Drinks");
+
+        leftPanel.add(mainBtn);
+        leftPanel.add(sidesBtn);
+        leftPanel.add(drinksBtn);
+
+        // center panel (subitems)
+        centerPanel = new JPanel(new GridLayout(0, 2, 10, 10));
         centerPanel.setBackground(Color.ORANGE);
+
+        // right panel (order list, clear, submit)
+        JPanel rightPanel = new JPanel(new BorderLayout(0, 5));
+        rightPanel.setBackground(blue);
+        rightPanel.setPreferredSize(new Dimension(220, 0));
+        orderArea = createTextArea();
+        orderArea.setBorder(BorderFactory.createTitledBorder("Order"));
+        clear = createButton("CLEAR");
+        submit = createButton("SUBMIT");
+        JPanel orderButtons = new JPanel(new GridLayout(1, 2, 5, 0));
+        orderButtons.add(clear);
+        orderButtons.add(submit);
+        rightPanel.add(orderArea, BorderLayout.CENTER);
+        rightPanel.add(orderArea, BorderLayout.SOUTH);
 
         // bottom panel
         JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
@@ -82,9 +103,7 @@ public class UIMenu extends JFrame implements ActionListener, GameView {
         mainPanel.add(bottomPanel, BorderLayout.SOUTH);
 
         // every button
-        mainBtn = new JButton("Main");
-        sidesBtn = new JButton("Sides");
-        drinksBtn = new JButton("Drinks");
+        
         clear = new JButton("CLEAR");
         chubBurger = new JButton("Chub Burger");
         diebeticWcDouble = new JButton("Diebetic WC Double");
@@ -98,9 +117,7 @@ public class UIMenu extends JFrame implements ActionListener, GameView {
         water = new JButton("Water");
         juice = new JButton("Juice");
 
-        leftPanel.add(mainBtn);
-        leftPanel.add(sidesBtn);
-        leftPanel.add(drinksBtn);
+        
         rightPanel.add(clear);
 
         // listen to the buttons that change the center panel
