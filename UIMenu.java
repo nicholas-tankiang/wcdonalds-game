@@ -192,6 +192,59 @@ public class UIMenu extends JFrame implements ActionListener, GameView {
                 default: return item.name();
             }
         }
+
+        // --main actionPerformed --
+        public void actionPerformed(ActionEvent e) {
+            if (e.getSource() == mainBtn) {
+                showMainItems();
+            } else if (e.getSource() == sidesBtn) {
+                showSideItems();
+            } else if (e.getSource() == drinksBtn) {
+                showDrinkItems();
+            } else if (e.getSource() == clear) {
+                clearOrder();
+            } else if (e.getSource() == submit) {
+                game.onSubmit(playerOrder);
+            } else {
+                // any other button is an item button
+                askQuantity(FoodItem.valueOf(e.getActionCommand()));
+            }
+        }
+
+        // asks how many of an item the player wants, then updates the order
+        private void askQuantity(FoodItem item) {
+            String input = JOptionPane.showInputDialog(this,
+                    "How many " + getItemName(item) + "? (0 removes it)");
+            if (input == null) {
+                // case player pressed Cancel
+                return; 
+            }
+            try {
+                int quantity = Integer.parseInt(input.trim());
+                if (quantity < 0 || quantity > MAX_INPUT) {
+                    showInputError();
+                    return;
+                }
+                ItemOrder.setItem(playerOrder, item, quantity);
+                updateOrderArea();
+            } catch (NumberFormatException ex) {
+                // input was not a whole number
+                showInputError(); 
+            }
+        }
+
+        private void showInputError() {
+            JOptionPane.showMessageDialog(this, "Please enter a whole number from 0 to " + MAX_INPUT + ".");
+        }
+
+        // rewrites the order list, one line per item
+        private void updateOrderArea() {
+            String text = "";
+            for (ItemOrder line : playerOrder) {
+                text += line.getQuantity() + " x " + getItemName(line.getItem()) + "\n";
+            }
+            orderArea.setText(text);
+        }
         
         clear = new JButton("CLEAR");
         chubBurger = new JButton("Chub Burger");
@@ -220,25 +273,7 @@ public class UIMenu extends JFrame implements ActionListener, GameView {
         showItems(chubBurger, diebeticWcDouble,healthyCheeseBurger);
     }
 
-    // clears the center panel, adds the given buttons, and redraws
-    private void showItems(JButton... items) {
-        centerPanel.removeAll();
-        for (JButton item : items) {
-            centerPanel.add(item);
-        }
-        centerPanel.revalidate();
-        centerPanel.repaint();
-    }
-
-    public void actionPerformed(ActionEvent e) {
-        if (e.getSource() == mainBtn) {
-            showItems(chubBurger,diebeticWcDouble,healthyCheeseBurger);
-        } else if (e.getSource() == sidesBtn) {
-            showItems(fries, toppings, brownies,marinera,bluecheese);
-        } else if (e.getSource() == drinksBtn) {
-            showItems(soda, water, juice);
-        }
-    }
+    
 
     public static void main(String[] args) {
         UIMenu frame = new UIMenu();
