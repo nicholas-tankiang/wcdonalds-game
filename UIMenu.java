@@ -10,7 +10,7 @@ import javax.swing.border.Border;
 public class UIMenu extends JFrame implements ActionListener, GameView {
 
     // temp limit for largest selectable quantity player can input for one item
-    private static final int MAX_INPUT;
+    private static final int MAX_INPUT = 9;
     // width/height of customer picture (pixels) (temp)
     private static final int IMAGE_SIZE = 180;
 
@@ -40,20 +40,6 @@ public class UIMenu extends JFrame implements ActionListener, GameView {
     // for running the game
     private GameManager game;
 
-    // MOVING THIS TO INSIDE UIMENU!
-    // menu items
-    // private JButton chubBurger;
-    // private JButton diebeticWcDouble;
-    // private JButton healthyCheeseBurger;
-    // private JButton marinera;
-    // private JButton bluecheese;
-    // private JButton fries;
-    // private JButton toppings;
-    // private JButton brownies;
-    // private JButton soda;
-    // private JButton water;
-    // private JButton juice;
-
     public UIMenu() {
         game = new GameManager(this);
         // CHANGE THIS COLOR IF NEEDED LATER! (might also call it leftpanel color if needed?)
@@ -65,9 +51,9 @@ public class UIMenu extends JFrame implements ActionListener, GameView {
         leftPanel.setPreferredSize(new Dimension(110, 0));
 
         // setup
-        mainBtn = new JButton("Main");
-        sidesBtn = new JButton("Sides");
-        drinksBtn = new JButton("Drinks");
+        mainBtn = createButton("Main");
+        sidesBtn = createButton("Sides");
+        drinksBtn = createButton("Drinks");
 
         leftPanel.add(mainBtn);
         leftPanel.add(sidesBtn);
@@ -89,7 +75,7 @@ public class UIMenu extends JFrame implements ActionListener, GameView {
         orderButtons.add(clear);
         orderButtons.add(submit);
         rightPanel.add(orderArea, BorderLayout.CENTER);
-        rightPanel.add(orderArea, BorderLayout.SOUTH);
+        rightPanel.add(orderButtons, BorderLayout.SOUTH);
 
         // bottom panel: text box, customer picture on right of it
         JPanel bottomPanel = new JPanel(new BorderLayout());
@@ -118,181 +104,181 @@ public class UIMenu extends JFrame implements ActionListener, GameView {
 
         // start showing main items
         showMainItems();
+    }
 
-        // create button that reports clicks to actionPerformed
-        private JButton createButton(String text){
-            JButton button = new JButton(text);
-            // dont let enter key press buttons ! ! !
-            button.setFocusable(false);
-            button.addActionListener(this);
-            return button;
-        }
+    // create button that reports clicks to actionPerformed
+    private JButton createButton(String text){
+        JButton button = new JButton(text);
+        // dont let enter key press buttons ! ! !
+        button.setFocusable(false);
+        button.addActionListener(this);
+        return button;
+    }
 
-        // read only box that wraps really long lines
-        // text breaks if this is not used/working ! ! ! !
-        private JTextArea createTextArea(){
-            JTextArea area = new JTextArea();
-            area.setEditable(false);
-            area.setFocusable(false);
-            area.setLineWrap(true);
-            area.setWrapStyleWord(true);
-            return area;
-        }
+    // read only box that wraps really long lines
+    // text breaks if this is not used/working ! ! ! !
+    private JTextArea createTextArea(){
+        JTextArea area = new JTextArea();
+        area.setEditable(false);
+        area.setFocusable(false);
+        area.setLineWrap(true);
+        area.setWrapStyleWord(true);
+        return area;
+    }
 
-        // make enter advance the game wherever pressed in window
-        private void setUpEnterKey(){
-            getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke("ENTER"), "advance");
-            getRootPane().getActionMap().put("advance", new AbstractAction() {
-                public void actionPerformed(ActionEvent e){
-                    game.onAdvancePressed();
-                }
-            });
-        }
-
-        //three menu categories
-        private void showMainItems() {
-            showItems(FoodItem.CHEESEBURGER, FoodItem.CHUBBURGER, FoodItem.TURKEYSUB, FoodItem.URANIUM);
-        }
-
-        private void showSideItems() {
-            showItems(FoodItem.CHEEZYFRIES, FoodItem.BROWNIES);
-        }
-
-        private void showDrinkItems() {
-            showItems(FoodItem.SODA, FoodItem.WATER, FoodItem.JUICE);
-        }
-
-        //clears center panel, adds button for each item, redraws
-        // MUST USE "..." OR DOESNT WORK! TOO LONG TO ADD ARRAYS EVERY TIME!
-        private void showItems(FoodItem... items){
-            centerPanel.removeAll();
-            for (FoodItem item : items) {
-                JButton button = createButton(getItemName(item));
-                // REMEMBERS WHICH ITEM BUTTON IS FOR !
-                button.setActionCommand(item.name());
-                centerPanel.add(button);
+    // make enter advance the game wherever pressed in window
+    private void setUpEnterKey(){
+        getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke("ENTER"), "advance");
+        getRootPane().getActionMap().put("advance", new AbstractAction() {
+            public void actionPerformed(ActionEvent e){
+                game.onAdvancePressed();
             }
-            centerPanel.validate();
-            centerPanel.repaint();
-        }
+        });
+    }
 
-        // how get item names for each item? 
-        // use func to get names for items
-        private String getItemName(FoodItem item){
-            switch (item){
-                case SODA: return "Soda";
-                case WATER: return "Water";
-                case JUICE: return "Juice";
-                case CHEESEBURGER: return "'Healthy Cheese Burger'";
-                case URANIUM: return "Uranium";
-                case CHUBBURGER: return "Chub Burger";
-                case CHEEZYFRIES: return "Cheezy Fries";
-                case BROWNIES: return "Brownies";
-                case TURKEYSUB: return "Turkey Sub";
-                // just in case
-                default: return item.name();
+    //three menu categories
+    private void showMainItems() {
+        showItems(FoodItem.CHEESEBURGER, FoodItem.CHUBBURGER, FoodItem.TURKEYSUB, FoodItem.URANIUM);
+    }
+
+    private void showSideItems() {
+        showItems(FoodItem.CHEEZYFRIES, FoodItem.BROWNIES);
+    }
+
+    private void showDrinkItems() {
+        showItems(FoodItem.SODA, FoodItem.WATER, FoodItem.JUICE);
+    }
+
+    //clears center panel, adds button for each item, redraws
+    // MUST USE "..." OR DOESNT WORK! TOO LONG TO ADD ARRAYS EVERY TIME!
+    private void showItems(FoodItem... items){
+        centerPanel.removeAll();
+        for (FoodItem item : items) {
+            JButton button = createButton(getItemName(item));
+            // REMEMBERS WHICH ITEM BUTTON IS FOR !
+            button.setActionCommand(item.name());
+            centerPanel.add(button);
+        }
+        centerPanel.revalidate();
+        centerPanel.repaint();
+    }
+
+    // how get item names for each item? 
+    // use func to get names for items
+    private String getItemName(FoodItem item){
+        switch (item){
+            case SODA: return "Soda";
+            case WATER: return "Water";
+            case JUICE: return "Juice";
+            case CHEESEBURGER: return "'Healthy Cheese Burger'";
+            case URANIUM: return "Uranium";
+            case CHUBBURGER: return "Chub Burger";
+            case CHEEZYFRIES: return "Cheezy Fries";
+            case BROWNIES: return "Brownies";
+            case TURKEYSUB: return "Turkey Sub";
+            // just in case
+            default: return item.name();
+        }
+    }
+
+    // --main actionPerformed --
+    public void actionPerformed(ActionEvent e) {
+        if (e.getSource() == mainBtn) {
+            showMainItems();
+        } else if (e.getSource() == sidesBtn) {
+            showSideItems();
+        } else if (e.getSource() == drinksBtn) {
+            showDrinkItems();
+        } else if (e.getSource() == clear) {
+            clearOrder();
+        } else if (e.getSource() == submit) {
+            game.onSubmit(playerOrder);
+        } else {
+            // any other button is an item button
+            askQuantity(FoodItem.valueOf(e.getActionCommand()));
+        }
+    }
+
+    // asks how many of an item the player wants, then updates the order
+    private void askQuantity(FoodItem item) {
+        String input = JOptionPane.showInputDialog(this,
+                "How many " + getItemName(item) + "? (0 removes it)");
+        if (input == null) {
+            // case player pressed Cancel
+            return; 
+        }
+        try {
+            int quantity = Integer.parseInt(input.trim());
+            if (quantity < 0 || quantity > MAX_INPUT) {
+                showInputError();
+                return;
             }
-        }
-
-        // --main actionPerformed --
-        public void actionPerformed(ActionEvent e) {
-            if (e.getSource() == mainBtn) {
-                showMainItems();
-            } else if (e.getSource() == sidesBtn) {
-                showSideItems();
-            } else if (e.getSource() == drinksBtn) {
-                showDrinkItems();
-            } else if (e.getSource() == clear) {
-                clearOrder();
-            } else if (e.getSource() == submit) {
-                game.onSubmit(playerOrder);
-            } else {
-                // any other button is an item button
-                askQuantity(FoodItem.valueOf(e.getActionCommand()));
-            }
-        }
-
-        // asks how many of an item the player wants, then updates the order
-        private void askQuantity(FoodItem item) {
-            String input = JOptionPane.showInputDialog(this,
-                    "How many " + getItemName(item) + "? (0 removes it)");
-            if (input == null) {
-                // case player pressed Cancel
-                return; 
-            }
-            try {
-                int quantity = Integer.parseInt(input.trim());
-                if (quantity < 0 || quantity > MAX_INPUT) {
-                    showInputError();
-                    return;
-                }
-                ItemOrder.setItem(playerOrder, item, quantity);
-                updateOrderArea();
-            } catch (NumberFormatException ex) {
-                // input was not a whole number
-                showInputError(); 
-            }
-        }
-
-        private void showInputError() {
-            JOptionPane.showMessageDialog(this, "Please enter a whole number from 0 to " + MAX_INPUT + ".");
-        }
-
-        // rewrites the order list, one line per item
-        private void updateOrderArea() {
-            String text = "";
-            for (ItemOrder line : playerOrder) {
-                text += line.getQuantity() + " x " + getItemName(line.getItem()) + "\n";
-            }
-            orderArea.setText(text);
-        }
-
-        //=======-=============
-        // GameView methods called by GameManager 
-        //=======-=============
-
-        // show the customer picture or a placeholder if the file missing
-        public void showCustomer(String imagePath) {
-            ImageIcon icon = new ImageIcon(imagePath);
-            if (icon.getIconWidth() > 0) {
-                Image scaled = icon.getImage().getScaledInstance(
-                        IMAGE_SIZE, IMAGE_SIZE, Image.SCALE_SMOOTH);
-                customerImage.setIcon(new ImageIcon(scaled));
-                customerImage.setText("");
-            } else {
-                customerImage.setIcon(null);
-                customerImage.setText("[no image]");
-            }
-        }
-
-        // replace the text box contents
-        public void showDialogue(String text) {
-            dialogueArea.setText(text);
-        }
-
-        // turns Submit on or off
-        //while it is off, show the enter hint
-        public void setSubmitEnabled(boolean enabled) {
-            submit.setEnabled(enabled);
-            hintLabel.setText(enabled ? " " : "Press Enter to continue");
-        }
-
-        // empties the player's order
-        public void clearOrder() {
-            playerOrder.clear();
+            ItemOrder.setItem(playerOrder, item, quantity);
             updateOrderArea();
+        } catch (NumberFormatException ex) {
+            // input was not a whole number
+            showInputError(); 
         }
+    }
 
-        // no order timer yet, this does nothing atm 
-        // public void showTimeLeft(int seconds) {
-        // }
+    private void showInputError() {
+        JOptionPane.showMessageDialog(this, "Please enter a whole number from 0 to " + MAX_INPUT + ".");
+    }
 
-        // shows the survival time, then closes the game
-        public void showGameOver(int survivalSeconds) {
-            JOptionPane.showMessageDialog(this,
-                    "GAME OVER\nYou survived " + survivalSeconds + " seconds.");
-            System.exit(0);
+    // rewrites the order list, one line per item
+    private void updateOrderArea() {
+        String text = "";
+        for (ItemOrder line : playerOrder) {
+            text += line.getQuantity() + " x " + getItemName(line.getItem()) + "\n";
         }
+        orderArea.setText(text);
+    }
+
+    //=======-=============
+    // GameView methods called by GameManager 
+    //=======-=============
+
+    // show the customer picture or a placeholder if the file missing
+    public void showCustomer(String imagePath) {
+        ImageIcon icon = new ImageIcon(imagePath);
+        if (icon.getIconWidth() > 0) {
+            Image scaled = icon.getImage().getScaledInstance(
+                    IMAGE_SIZE, IMAGE_SIZE, Image.SCALE_SMOOTH);
+            customerImage.setIcon(new ImageIcon(scaled));
+            customerImage.setText("");
+        } else {
+            customerImage.setIcon(null);
+            customerImage.setText("[no image]");
+        }
+    }
+
+    // replace the text box contents
+    public void showDialogue(String text) {
+        dialogueArea.setText(text);
+    }
+
+    // turns Submit on or off
+    //while it is off, show the enter hint
+    public void setSubmitEnabled(boolean enabled) {
+        submit.setEnabled(enabled);
+        hintLabel.setText(enabled ? " " : "Press Enter to continue");
+    }
+
+    // empties the player's order
+    public void clearOrder() {
+        playerOrder.clear();
+        updateOrderArea();
+    }
+
+    // no order timer yet, this does nothing atm but adding for implements GameView
+    public void showTimeLeft(int seconds) {
+    }
+
+    // shows the survival time, then closes the game
+    public void showGameOver(int survivalSeconds) {
+        JOptionPane.showMessageDialog(this,
+                "GAME OVER\nYou survived " + survivalSeconds + " seconds.");
+        System.exit(0);
     }
 
     public static void main(String[] args) {
@@ -311,4 +297,5 @@ public class UIMenu extends JFrame implements ActionListener, GameView {
             }
         });
     }
+    
 }
