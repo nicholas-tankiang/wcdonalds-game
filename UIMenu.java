@@ -4,6 +4,7 @@ import java.awt.event.ActionListener;
 import javax.swing.*;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.border.Border;
 
 public class UIMenu extends JFrame implements ActionListener, GameView {
 
@@ -89,11 +90,17 @@ public class UIMenu extends JFrame implements ActionListener, GameView {
         rightPanel.add(orderArea, BorderLayout.CENTER);
         rightPanel.add(orderArea, BorderLayout.SOUTH);
 
-        // bottom panel
-        JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        bottomPanel.setPreferredSize(new Dimension(600, 100));
-        bottomPanel.setBackground(Color.WHITE);
-        bottomPanel.add(new JLabel("Customer:"));
+        // bottom panel: text box, customer picture on right of it
+        JPanel bottomPanel = new JPanel(new BorderLayout());
+        dialogueArea = createTextArea();
+        dialogueArea.setFont(new Font("SansSerif", Font.PLAIN, 16));
+        dialogueArea.setBorder(BorderFactory.createTitledBorder("Customer"));
+        hintLabel = new JLabel(" ");
+        customerImage = new JLabel("", SwingConstants.CENTER);
+        customerImage.setPreferredSize(new Dimension(IMAGE_SIZE, IMAGE_SIZE));
+        bottomPanel.add(dialogueArea, BorderLayout.CENTER);
+        bottomPanel.add(hintLabel, BorderLayout.SOUTH);
+        bottomPanel.add(customerImage, BorderLayout.EAST);
 
         // put the panels together
         JPanel mainPanel = new JPanel(new BorderLayout());
