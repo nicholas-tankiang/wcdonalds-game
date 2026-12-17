@@ -149,6 +149,39 @@ public class UIMenu extends JFrame implements ActionListener, GameView {
         }
 
         //three menu categories
+        private void showMainItems() {
+            showItems(FoodItem.CHEESEBURGER, FoodItem.CHUBBURGER, FoodItem.TURKEYSUB, FoodItem.URANIUM);
+        }
+
+        private void showSideItems() {
+            showItems(FoodItem.CHEEZYFRIES, FoodItem.BROWNIES);
+        }
+
+        private void showDrinkItems() {
+            showItems(FoodItem.SODA, FoodItem.WATER, FoodItem.JUICE);
+        }
+
+        //clears center panel, adds button for each item, redraws
+        // MUST USE "..." OR DOESNT WORK! TOO LONG TO ADD ARRAYS EVERY TIME!
+        private void showItems(FoodItem... items){
+            centerPanel.removeAll();
+            for (FoodItem item : items) {
+                JButton button = createButton(getItemName(item));
+                // REMEMBERS WHICH ITEM BUTTON IS FOR !
+                button.setActionCommand(item.name());
+                centerPanel.add(button);
+            }
+            centerPanel.validate();
+            centerPanel.repaint();
+        }
+
+        // how get item names for each item? 
+        // use func to get names for items
+        private String getItemName(FoodItem item){
+            switch (item){
+                case SODA: return "Soda";
+            }
+        }
         
         clear = new JButton("CLEAR");
         chubBurger = new JButton("Chub Burger");
