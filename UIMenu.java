@@ -245,35 +245,54 @@ public class UIMenu extends JFrame implements ActionListener, GameView {
             }
             orderArea.setText(text);
         }
-        
-        clear = new JButton("CLEAR");
-        chubBurger = new JButton("Chub Burger");
-        diebeticWcDouble = new JButton("Diebetic WC Double");
-        healthyCheeseBurger = new JButton("'Healthy Cheese Burger'");
-        marinera = new JButton("Marinera");
-        bluecheese = new JButton("Bluecheese");
-        fries = new JButton("Fries");
-        toppings = new JButton("Toppings");
-        brownies = new JButton("Brownies");
-        soda = new JButton("Soda");
-        water = new JButton("Water");
-        juice = new JButton("Juice");
 
-        
-        rightPanel.add(clear);
+        //=======-=============
+        // GameView methods called by GameManager 
+        //=======-=============
 
-        // listen to the buttons that change the center panel
-        mainBtn.addActionListener(this);
-        sidesBtn.addActionListener(this);
-        drinksBtn.addActionListener(this);
-        clear.addActionListener(this);
-        this.add(mainPanel);
+        // show the customer picture or a placeholder if the file missing
+        public void showCustomer(String imagePath) {
+            ImageIcon icon = new ImageIcon(imagePath);
+            if (icon.getIconWidth() > 0) {
+                Image scaled = icon.getImage().getScaledInstance(
+                        IMAGE_SIZE, IMAGE_SIZE, Image.SCALE_SMOOTH);
+                customerImage.setIcon(new ImageIcon(scaled));
+                customerImage.setText("");
+            } else {
+                customerImage.setIcon(null);
+                customerImage.setText("[no image]");
+            }
+        }
 
-        // start by showing the Main items
-        showItems(chubBurger, diebeticWcDouble,healthyCheeseBurger);
+        // replace the text box contents
+        public void showDialogue(String text) {
+            dialogueArea.setText(text);
+        }
+
+        // turns Submit on or off
+        //while it is off, show the enter hint
+        public void setSubmitEnabled(boolean enabled) {
+            submit.setEnabled(enabled);
+            hintLabel.setText(enabled ? " " : "Press Enter to continue");
+        }
+
+        // empties the player's order
+        public void clearOrder() {
+            playerOrder.clear();
+            updateOrderArea();
+        }
+
+        // no order timer yet, this does nothing atm 
+        // public void showTimeLeft(int seconds) {
+        // }
+
+        // shows the survival time, then closes the game
+        public void showGameOver(int survivalSeconds) {
+            JOptionPane.showMessageDialog(this,
+                    "GAME OVER\nYou survived " + survivalSeconds + " seconds.");
+            System.exit(0);
+        }
     }
-
-    
 
     public static void main(String[] args) {
         UIMenu frame = new UIMenu();
