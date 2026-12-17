@@ -108,8 +108,47 @@ public class UIMenu extends JFrame implements ActionListener, GameView {
         mainPanel.add(rightPanel, BorderLayout.EAST);
         mainPanel.add(centerPanel, BorderLayout.CENTER);
         mainPanel.add(bottomPanel, BorderLayout.SOUTH);
+        this.add(mainPanel);
 
         // every button
+
+        // PLACEHOLDER (NOT IMPLEMENTED YET)
+        setUpEnterKey();
+
+        // start showing main items
+        showMainItems();
+
+        // create button that reports clicks to actionPerformed
+        private JButton createButton(String text){
+            JButton button = new JButton(text);
+            // dont let enter key press buttons ! ! !
+            button.setFocusable(false);
+            button.addActionListener(this);
+            return button;
+        }
+
+        // read only box that wraps really long lines
+        // text breaks if this is not used/working ! ! ! !
+        private JTextArea createTextArea(){
+            JTextArea area = new JTextArea();
+            area.setEditable(false);
+            area.setFocusable(false);
+            area.setLineWrap(true);
+            area.setWrapStyleWord(true);
+            return area;
+        }
+
+        // make enter advance the game wherever pressed in window
+        private void setUpEnterKey(){
+            getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke("ENTER"), "advance");
+            getRootPane().getActionMap().put("advance", new AbstractAction() {
+                public void actionPerformed(ActionEvent e){
+                    game.onAdvancePressed();
+                }
+            });
+        }
+
+        //three menu categories
         
         clear = new JButton("CLEAR");
         chubBurger = new JButton("Chub Burger");
