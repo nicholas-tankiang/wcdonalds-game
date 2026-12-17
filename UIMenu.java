@@ -2,30 +2,55 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.*;
+import java.util.ArrayList;
+import java.util.List;
 
-public class UIMenu extends JFrame implements ActionListener {
+public class UIMenu extends JFrame implements ActionListener, GameView {
+
+    // temp limit for largest selectable quantity player can input for one item
+    private static final int MAX_INPUT;
+    // width/height of customer picture (pixels) (temp)
+    private static final int IMAGE_SIZE = 180;
 
     // category selection buttons
     private JButton mainBtn;
     private JButton sidesBtn;
     private JButton drinksBtn;
+
+    // ORDER BUTTONS
     private JButton clear;
+    private JButton submit;
 
-    // menu items
-    private JButton chubBurger;
-    private JButton diebeticWcDouble;
-    private JButton healthyCheeseBurger;
-    private JButton marinera;
-    private JButton bluecheese;
-    private JButton fries;
-    private JButton toppings;
-    private JButton brownies;
-    private JButton soda;
-    private JButton water;
-    private JButton juice;
-
-    // for the purpose of action performed
+    // holds item buttons of selected category (basically subitems)
     private JPanel centerPanel;
+
+    // MOVED PANELS/OTHER ITEMS TO OUTSIDE OF UI MENU!
+    // ongoing current order
+    private JTextArea orderArea;
+    // customer dialogue
+    private JTextArea dialogueArea;
+    private JLabel customerImage;
+    // tells player when to press enter
+    private JLabel hintLabel;
+
+    // players order (NOT THE CUSTOMER'S ORDER!)
+    private List<ItemOrder> playerOrder = new ArrayList<>();
+    // for running the game
+    private GameManager game;
+
+    // MOVING THIS TO INSIDE UIMENU!
+    // menu items
+    // private JButton chubBurger;
+    // private JButton diebeticWcDouble;
+    // private JButton healthyCheeseBurger;
+    // private JButton marinera;
+    // private JButton bluecheese;
+    // private JButton fries;
+    // private JButton toppings;
+    // private JButton brownies;
+    // private JButton soda;
+    // private JButton water;
+    // private JButton juice;
 
     public UIMenu() {
         // left panel
