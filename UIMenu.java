@@ -239,12 +239,11 @@ public class UIMenu extends JFrame implements ActionListener, GameView {
     //=======-=============
 
     // show the customer picture or a placeholder if the file missing
+    // imageNormal does the loading and scaling
     public void showCustomer(String imagePath) {
-        ImageIcon icon = new ImageIcon(imagePath);
-        if (icon.getIconWidth() > 0) {
-            Image scaled = icon.getImage().getScaledInstance(
-                    IMAGE_SIZE, IMAGE_SIZE, Image.SCALE_SMOOTH);
-            customerImage.setIcon(new ImageIcon(scaled));
+        ImageIcon icon = imageNormal.loadImage(imagePath, IMAGE_SIZE, IMAGE_SIZE);
+        if (icon != null) {
+            customerImage.setIcon(icon);
             customerImage.setText("");
         } else {
             customerImage.setIcon(null);
@@ -297,5 +296,5 @@ public class UIMenu extends JFrame implements ActionListener, GameView {
             }
         });
     }
-    
+
 }
