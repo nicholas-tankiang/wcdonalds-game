@@ -1,7 +1,8 @@
 import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileReader;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -50,42 +51,36 @@ public class DialogueHandler{
 
     // read matching file and return one random row
     private String pickLine(String filename) {
-        File file = new File("Dialogue", filename);
+        String path = "/Dialogue/" + filename;
         List<String> lines = new ArrayList<>();
 
-        // NOTE! "reader" must be declared outside outside the try, or "finally" cannot see it! 
-        // WILL ERROR OTHERWISE!
-        BufferedReader reader = null;
-        try {
-            reader = new BufferedReader(new FileReader(file));
-            String line;
-            while ((line = reader.readLine()) != null) {
-                if (!line.trim().isEmpty()) {
-                    lines.add(line.trim());
-                }
+        InputStream stream = DialogueHandler.class.getResourceAsStream(path);
+        if (stream == null) {
+            System.out.println("Could not find dialogue resource: " + path);
+            return "...";
+        }
+
+        try (BufferedReader reader = new BufferedReader(
+            new InputStreamReader(stream, StandardCharsets.UTF_8))) {
+        String line;
+        while ((line = reader.readLine()) != null) {
+            if (!line.trim().isEmpty()) {
+                lines.add(line.trim());
             }
+        }
         } catch (IOException e) {
-            System.out.println("Could not read dialogue file: " + file.getPath());
-            System.out.println("Reason: " + e.getMessage());
+            System.out.println("Could not read dialogue resource: " + path);
             return "...";
-        } finally {
-            // "finally" used so it runs even if reading file doesnt work, even after the return above
-            // remember its necessary for properly closing file! ! !
-            if (reader != null) {
-                try {
-                    reader.close();
-                } catch (IOException e) {
-                    System.out.println("Could not close dialogue file: " + file.getPath());
-                }
-            }
-        }
-
+        } 
+        
         if (lines.isEmpty()) {
-            System.out.println("Dialogue file is empty:" + file.getPath());
+            System.out.println("Dialogue file is empty: " + path);
             return "...";
         }
-
         return lines.get(random.nextInt(lines.size()));
+
+        // finally... line for closing reader had to be removed for try 
+        // try block theoretically should close reader, otherwise add it back in if errors
     }
 
     // turn order into text, ex: "2 Burger, 1 Cola and 3 Fries"
