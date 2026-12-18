@@ -127,10 +127,15 @@ public class UIMenu extends JFrame implements ActionListener, GameView {
     }
 
     // make enter advance the game wherever pressed in window
+    // better to encapsulate this
     private void setUpEnterKey(){
+        // associate enter key with "advance"
         getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke("ENTER"), "advance");
+        // map advance to Swing AbstractAction
         getRootPane().getActionMap().put("advance", new AbstractAction() {
+            // anon inner class for actionevents
             public void actionPerformed(ActionEvent e){
+                // call to GameManager
                 game.onAdvancePressed();
             }
         });
