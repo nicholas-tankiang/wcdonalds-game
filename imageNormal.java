@@ -6,7 +6,12 @@ public class imageNormal {
 
     public static ImageIcon loadImage(String path, int maxWidth, int maxHeight){
         String resourcePath = "/" + path;
+        System.out.println("Classpath root: " + imageNormal.class.getResource("/")); //TEMP
         URL imageUrl = imageNormal.class.getResource(resourcePath);
+
+        //TEMP
+        System.out.println("Loading: " + resourcePath + " -> " + imageUrl);
+        // TEMP END
 
         if(imageUrl == null){
             return null;
