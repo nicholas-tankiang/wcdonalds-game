@@ -6,21 +6,21 @@ public class imageNormal {
     private static int width = 500;
     private static int height = 500;
 
-    public static void showImageN(String title, String path){
-        JFrame frame = new JFrame(title);
-        frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        frame.setSize(500, 500);
-        frame.setLocationRelativeTo(null);
-        JPanel panel = new JPanel();
+    // CODE HERE NOT NECESSARY (YET) UNLESS DOING JUMPSCARE LATER (ERRORS RIGHT NOW)
+    // public static void showImageN(String title, String path){
+    //     JFrame frame = new JFrame(title);
+    //     frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+    //     frame.setSize(500, 500);
+    //     frame.setLocationRelativeTo(null);
+    //     JPanel panel = new JPanel();
 
-        JLabel imageLabel = new JLabel();
-        Dimension size = new Dimension(width, height);
-        imageLabel.setIcon(loadImage(path));
-        panel.add(imageLabel);
-        frame.add(panel);
-        frame.setVisible(true);
-
-    }
+    //     JLabel imageLabel = new JLabel();
+    //     Dimension size = new Dimension(width, height);
+    //     imageLabel.setIcon(loadImage(path));
+    //     panel.add(imageLabel);
+    //     frame.add(panel);
+    //     frame.setVisible(true);
+    // }
 
     // public static ImageIcon loadImage(String path){
     //     return loadImage(path, width, height);
