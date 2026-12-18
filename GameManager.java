@@ -114,6 +114,7 @@ public class GameManager{
     //disables submit
     private void nextCustomer(){
         // type; Select random type from range of enum CustomerType's length
+        waitingForNextCustomer = false;
         CustomerType type = CustomerType.values()[random.nextInt(CustomerType.values().length)];
         List<ItemOrder> order = generateOrder();
         currentCustomer = new Customer(type, order, imagePathFor(type));
