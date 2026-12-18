@@ -23,7 +23,7 @@ public class DialogueHandler{
     // current min viability: every customer uses "normal"-type files
     public String startCustomer(Customer customer) {
         // object check: missing customer/order is code bug (shouldnt happen)
-        if (customer == null || customer.getOrder().equals(null) || customer.getOrder().isEmpty()){
+        if (customer == null || customer.getOrder() == null || customer.getOrder().isEmpty()){
             throw new IllegalArgumentException("Customer needs non-empty order");
         }
 
