@@ -3,11 +3,10 @@ import java.net.URL;
 import javax.swing.*;
 
 public class imageNormal {
-    private static int width = 500;
-    private static int height = 500;
 
     public static ImageIcon loadImage(String path, int maxWidth, int maxHeight){
-        URL imageUrl = imageNormal.class.getResource(path);
+        String resourcePath = "/" + path;
+        URL imageUrl = imageNormal.class.getResource(resourcePath);
 
         if(imageUrl == null){
             return null;

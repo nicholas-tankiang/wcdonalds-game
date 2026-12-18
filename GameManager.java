@@ -154,9 +154,9 @@ public class GameManager{
     }
 
     // PLACEHOLDER! CHANGE TO ACTUAL FILE NAMES LATER! 
-    // not sure how to handle customer type selects yet
+    // edit: i forgot to change it... fixing now
     private String imagePathFor(CustomerType type) {
-        return "images/" + type.name().toLowerCase() + ".png";
+        return "images/" + type.name().toLowerCase() + "customer.jpg";
     }
 
     private void endGame() {
