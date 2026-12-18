@@ -66,6 +66,7 @@ public class DialogueHandler{
             }
         } catch (IOException e) {
             System.out.println("Could not read dialogue file: " + file.getPath());
+            System.out.println("Reason: " + e.getMessage());
             return "...";
         } finally {
             // "finally" used so it runs even if reading file doesnt work, even after the return above
