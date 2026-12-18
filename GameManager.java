@@ -1,8 +1,8 @@
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 import javax.swing.Timer;
-import java.util.ArrayList;
-import java.util.Collections;
 
 public class GameManager{
     // change this for how many strikes before game end
@@ -116,7 +116,7 @@ public class GameManager{
         // type; Select random type from range of enum CustomerType's length
         CustomerType type = CustomerType.values()[random.nextInt(CustomerType.values().length)];
         List<ItemOrder> order = generateOrder();
-        currentCustomer = new Customer(type, order, imagePath(type));
+        currentCustomer = new Customer(type, order, imagePathFor(type));
         
         // UI calls
         view.clearOrder();
