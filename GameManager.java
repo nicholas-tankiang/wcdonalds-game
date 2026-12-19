@@ -157,7 +157,7 @@ public class GameManager{
     // PLACEHOLDER! CHANGE TO ACTUAL FILE NAMES LATER! 
     // edit: i forgot to change it... fixing now
     private String imagePathFor(CustomerType type) {
-        return "/images/customer.png";
+        return "images/customer.png";
     }
 
     private void endGame() {
