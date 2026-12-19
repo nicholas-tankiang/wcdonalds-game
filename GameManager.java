@@ -34,7 +34,7 @@ public class GameManager{
     //persistent across entire game
     private int successCount; //tracks successful orders if stat needed
     private int failureCount;
-    private long startTimeMilis; // tracks survival time (maybe? might not use)
+    private long startTimeMillis; // tracks survival time (maybe? might not use)
     private boolean gameOver; // game end tracker
 
     // true after submit, until Enter press brings next customer
@@ -57,7 +57,7 @@ public class GameManager{
         failureCount = 0;
         successCount = 0;
         gameOver = false;
-        startTimeMilis = System.currentTimeMillis();
+        startTimeMillis = System.currentTimeMillis();
         waitingForNextCustomer = false;
         currentCustomer = null;
         nextCustomer();
@@ -83,7 +83,7 @@ public class GameManager{
     // should only be accepted during the ORDER stage
     public void onSubmit(List<ItemOrder> submittedOrder){
         // block double submits, and submits before game starts
-        if (gameOver || waitingForNextCustomer || currentCustomer == null){
+        if (gameOver || waitingForNextCustomer || currentCustomer == null || submittedOrder == null){
             return; 
         }
         // block empty order submit
@@ -93,10 +93,11 @@ public class GameManager{
 
         // "Is the order correct?" check
         boolean success = ItemOrder.sameOrder(currentCustomer.getOrder(), submittedOrder);
-        if (!success){
+        if (success){
+            successCount++;
+        } else {
             failureCount++;
         }
-        successCount++;
 
         waitingForNextCustomer = true;
         // tell ui to grey out the Submit button, until nextCustomer() call
@@ -156,13 +157,13 @@ public class GameManager{
     // PLACEHOLDER! CHANGE TO ACTUAL FILE NAMES LATER! 
     // edit: i forgot to change it... fixing now
     private String imagePathFor(CustomerType type) {
-        return "/images/" + type.name().toLowerCase() + "customer.jpg";
+        return "/images/customer.png";
     }
 
     private void endGame() {
         gameOver = true;
         view.setSubmitEnabled(false);
-        int seconds = (int)((System.currentTimeMillis() - startTimeMilis) / 1000);
+        int seconds = (int)((System.currentTimeMillis() - startTimeMillis) / 1000);
         view.showGameOver(seconds);
     }
 
